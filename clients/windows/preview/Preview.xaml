@@ -1,0 +1,117 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Freefall  ·  Windows 预演" Width="880" Height="562" MinWidth="750" MinHeight="528"
+        WindowStartupLocation="CenterScreen" Background="#F7F7F5" Foreground="#161A21"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="TextBox">
+      <Setter Property="Padding" Value="9,6"/><Setter Property="Height" Value="36"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#D6D8DB"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="TextBox">
+          <Border CornerRadius="6" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+            <ScrollViewer x:Name="PART_ContentHost"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#ED592D"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="10,5"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Background" Value="#E9EAEB"/><Setter Property="Foreground" Value="#353A42"/>
+      <Setter Property="FontSize" Value="13"/><Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.8"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.62"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.48"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="hint" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="#606570"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="section" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="15"/>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="27,22,27,25">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,24">
+      <Image Name="Logo" Width="135" Height="32" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <TextBlock Text="Windows 预演" Margin="16,0,0,0" VerticalAlignment="Center" Foreground="#646A74"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Path Data="M3 8 H15 V17 H3 Z M5 8 V6 A4 4 0 0 1 13 6 V8" Stroke="#3D6557" StrokeThickness="1.6"/>
+        <TextBlock Margin="8,0,0,0" Foreground="#3D6557" FontSize="13" Text="只生成计划，不点击或输入"/>
+      </StackPanel>
+    </DockPanel>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="320"/><ColumnDefinition Width="26"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Name="Form" Margin="1,1,3,9">
+            <TextBlock Text="预演范围" Style="{StaticResource section}"/>
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,9">
+              <RadioButton Name="Fake" IsChecked="True" Content="模拟桌面" GroupName="Scope" Margin="0,0,26,0" VerticalContentAlignment="Center"/>
+              <RadioButton Name="Private" Content="指定应用" GroupName="Scope" VerticalContentAlignment="Center"/>
+            </StackPanel>
+            <TextBox Name="Target" Text="notepad" MaxLength="100" IsEnabled="{Binding ElementName=Private,Path=IsChecked}" AutomationProperties.Name="进程名"/>
+            <TextBlock Name="ScopeHint" Text="使用内置测试图，不读取你的屏幕。" Style="{StaticResource hint}" Margin="0,6,0,0"/>
+            <TextBlock Text="指令" Style="{StaticResource section}" Margin="0,20,0,9"/>
+            <TextBox Name="TaskText" Text="演示流程" MaxLength="512" AutomationProperties.Name="指令"/>
+            <WrapPanel Name="Presets" Margin="0,9,0,0">
+              <Button Name="Demo" Content="演示流程" Tag="演示流程" Margin="0,0,6,0"/>
+              <Button Content="放大" Tag="放大" Margin="0,0,6,0"/>
+              <Button Content="向下滚动" Tag="向下滚动" Margin="0,0,6,0"/>
+              <Button Content="中文输入" Tag="输入 你好，Windows"/>
+            </WrapPanel>
+            <CheckBox Name="Ollama" Content="使用本机 Ollama 视觉模型" VerticalContentAlignment="Center" Margin="0,22,0,9"/>
+            <TextBox Name="Model" Text="qwen3-vl:4b" MaxLength="128" IsEnabled="{Binding ElementName=Ollama,Path=IsChecked}" AutomationProperties.Name="Ollama 模型名称"/>
+            <TextBlock Name="ModelHint" Style="{StaticResource hint}" Margin="0,6,0,0" Text="默认使用离线脚本和快捷指令，无需密钥。"/>
+          </StackPanel>
+        </ScrollViewer>
+        <Button Name="Run" Grid.Row="1" Height="42" Margin="0,9,3,0" Content="开始预演" Background="#E34F1B"
+                Foreground="White" FontSize="15" FontWeight="SemiBold" IsDefault="True"/>
+      </Grid>
+      <Border Grid.Column="2" Background="#191C23" CornerRadius="13" Padding="22,19,22,18">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <DockPanel Margin="0,0,0,17">
+            <TextBlock Text="动作计划" Foreground="#FBFAF7" Style="{StaticResource section}"/>
+            <TextBlock Name="State" Text="等待预演" Foreground="#BCC3D0" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+          </DockPanel>
+          <Border Grid.Row="1" BorderThickness="0,1,0,1" BorderBrush="#353A45" Padding="0,12">
+            <Grid>
+              <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <TextBlock Name="Output" TextWrapping="Wrap" FontFamily="Consolas, Microsoft YaHei UI" FontSize="14" Foreground="#E3E8F1" LineHeight="22"/>
+              </ScrollViewer>
+              <StackPanel Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Viewbox Width="82" Height="67" Margin="0,0,0,14">
+                  <Canvas Width="82" Height="67">
+                    <Rectangle Canvas.Left="3" Canvas.Top="4" Width="68" Height="44" RadiusX="6" RadiusY="6" Stroke="#858D9D" StrokeThickness="2"/>
+                    <Path Data="M14 16 H42 M14 24 H32 M26 56 H45 M35 49 V56" Stroke="#858D9D" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                    <Path Data="M44 25 L76 41 62 45 54 60 Z" Fill="#FF7544" Stroke="#191C23" StrokeThickness="3" StrokeLineJoin="Round"/>
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Text="先试一次离线预演" Foreground="#FAFBFD" HorizontalAlignment="Center" FontSize="17" FontWeight="SemiBold"/>
+                <TextBlock Text="选择指令并开始，查看每一步的 Windows 事件。" Foreground="#AEB6C5" TextWrapping="Wrap" TextAlignment="Center" FontSize="13" Margin="0,9,0,0"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <TextBlock Grid.Row="2" Name="Meta" Text="Freefall  0.3.0    /    Windows x64" FontSize="12" Foreground="#AEB6C5" Margin="0,14,0,0" TextWrapping="Wrap"/>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

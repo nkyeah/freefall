@@ -6,6 +6,8 @@
   </picture>
 </h1>
 
+> **Windows 中文预演** · 本分支为 Freefall v0.3.0 增加了 WPF 图形界面，支持离线演示、指定应用预演和可选的本机 Ollama 视觉模型。界面只展示动作计划。请先阅读[构建与使用说明](clients/windows/preview/README.zh-CN.md)。
+
 <p align="center">
   <a href="https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml"><img src="https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>

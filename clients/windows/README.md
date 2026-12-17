@@ -1,5 +1,12 @@
 # Freefall for Windows
 
+[中文预演界面与使用说明](preview/README.zh-CN.md)
+
+This branch includes an optional [WPF preview](preview/) for the x64 0.3.0
+release. It starts on a simulated desktop and shows the native client's
+dry-run results. Capturing a named app or using a local Ollama model requires
+confirmation for each run. The original command-line client is unchanged.
+
 The Windows client: the shared Rust core (`../core`) plus real Windows
 backends. One binary, `freefall-windows`, talks to the brain over the loopback
 WebSocket like the macOS app does.
